@@ -1,0 +1,115 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "alternating",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ternary_c",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ternary_U",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "diag_U",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pow_below",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "binF": {
+      "auxiliary": false,
+      "key": "binF",
+      "note": "F_B at the sample budget",
+      "ratio": null,
+      "raw": "1/2",
+      "tex": "1/2",
+      "word": null
+    },
+    "binU": {
+      "auxiliary": false,
+      "key": "binU",
+      "note": "uniform cost, p=2, B={(0,1)}",
+      "ratio": null,
+      "raw": "3/4",
+      "tex": "3/4",
+      "word": null
+    },
+    "binc": {
+      "auxiliary": false,
+      "key": "binc",
+      "note": "least cycle mean, p=2, B={(0,1)}",
+      "ratio": null,
+      "raw": "1/2",
+      "tex": "1/2",
+      "word": null
+    },
+    "bindelta": {
+      "auxiliary": false,
+      "key": "bindelta",
+      "note": "sample budget",
+      "ratio": null,
+      "raw": "5/8",
+      "tex": "5/8",
+      "word": null
+    },
+    "controllimit": {
+      "auxiliary": false,
+      "key": "controllimit",
+      "note": "|mu^(1)|^2",
+      "ratio": null,
+      "raw": "0.39458",
+      "tex": "0.39458",
+      "word": null
+    },
+    "kmax": {
+      "auxiliary": false,
+      "key": "kmax",
+      "note": "range of k",
+      "ratio": null,
+      "raw": "128",
+      "tex": "128",
+      "word": "one hundred twenty-eight"
+    },
+    "kmin": {
+      "auxiliary": false,
+      "key": "kmin",
+      "note": "range of k",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "maxpow": {
+      "auxiliary": false,
+      "key": "maxpow",
+      "note": "upper bound for |mu^(2^k)|",
+      "ratio": null,
+      "raw": "6e-05",
+      "tex": "6\\cdot10^{-5}",
+      "word": null
+    },
+    "mincontrol": {
+      "auxiliary": false,
+      "key": "mincontrol",
+      "note": "lower bound for |mu^(3^k-1)|",
+      "ratio": null,
+      "raw": "0.394",
+      "tex": "0.394",
+      "word": null
+    }
+  }
+}
