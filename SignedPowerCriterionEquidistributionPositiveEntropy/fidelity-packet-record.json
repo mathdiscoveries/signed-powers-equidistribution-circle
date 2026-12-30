@@ -1,0 +1,161 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "4930ebf999f3adb6769896792166c0ae284c9cbba8551df0d37504e57707b911",
+    "lake-manifest.json": "44f18c0527bb95571b572cce28bf888186e8ddea62c888e3a5c178c3e35eb867",
+    "lakefile.toml": "ce0b65c36b11777b17046b73d75d5c225710a1189e9b2b8da915ca66c4831257",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "e6f455984824680b339b120bf2555ce34fd719134b137f9ae96c29d2026e60fd",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.digit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.digit",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase",
+        "details": [
+          "Real.logb",
+          "iInf",
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.packingDim",
+        "details": [
+          "iInf",
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerWeight",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.upperBoxDim",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.upperBoxDim",
+        "details": [
+          "Real.logb",
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.upperCost",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.upperCost",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      }
+    ],
+    "nonvacuity": {
+      "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion": "∃ (p : ℕ) (_ : Fact (Nat.Prime p)) (M : Set ℕ) (_ : M.Infinite) (_ : ∀ m ∈ M, 0 < m ∧ m.Coprime p), True",
+      "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences": "∃ (p : ℕ) (_ : Fact (Nat.Prime p)) (M : Set ℕ) (_ : M.Infinite) (_ : ∀ m ∈ M, 0 < m ∧ m.Coprime p), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion": "bcc2d42be21af1ea7a9435d275649f9a4e484e97402ed3f41a162778ab20f97c",
+      "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences": "2829eaa3406f64333d1ab3ba3210cb986e71a80d221dc71c3cc241119ad6de2a"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "SignedPowerCriterionEquidistributionPositiveEntropy"
+}

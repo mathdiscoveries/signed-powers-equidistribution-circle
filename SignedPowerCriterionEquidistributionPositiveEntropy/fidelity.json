@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "sources_sha256": "886d3f83f602793d90096c003cef1c02a32434f94673ffaa0c5605ad214c66f5",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 2240,
+    "compared_theorems": 2,
+    "supporting": 2238,
+    "note": "axiom_reports counts the standalone #print axioms queries in SignedPowerCriterionEquidistributionPositiveEntropy/Verify.lean, not all declarations in the project."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "is_main": true,
+      "informal_statement": "> The following conditions are equivalent.\n>\n> * **(A)** For every integer \\(D>0\\) and integer \\(R\\ge1\\), only finitely many \\(m\\in M\\) have \\(s_p(Dm)\\le R\\).\n> * **(B)** For every ergodic \\(T_p\\)-invariant Borel probability \\(\\mu\\) of positive entropy, \\((T_m)_*\\mu\\) converges weakly to Lebesgue probability on \\(\\mathbb T\\) as \\(m\\to\\infty\\) in \\(M\\). [Theorem context: The signed-power equivalences and the shifted bounds, with no external hypothesis.]",
+      "lean_theorem": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences",
+      "lean_statement_sha256": "2829eaa3406f64333d1ab3ba3210cb986e71a80d221dc71c3cc241119ad6de2a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SignedPowerCriterionEquidistributionPositiveEntropy.Sanity.signedPowerEquivalences_nonvacuous",
+      "justification": "Conjunct 1 of SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences (also conjunct 1 of SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion) formalizes (A) <-> (B) verbatim over the outer binders (p : Nat) [Fact p.Prime] (M : Set Nat) (hM : M.Infinite) (hu : forall m in M, 0 < m and Nat.Coprime m p). SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerWeight allows repeated exponents and the empty sum, and D > 0 is not restricted to be coprime to p. In (B), Ergodic (SignedPowerCriterionEquidistributionPositiveEntropy.timesMap p) includes measure invariance and pre-ergodicity; SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase captures base-p Kolmogorov-Sinai entropy via measurable finite partitions; and Filter.Tendsto along Filter.atTop inf Filter.principal M to nhds SignedPowerCriterionEquidistributionPositiveEntropy.circleLebesgue on ProbabilityMeasure (AddCircle 1) expresses weak convergence of SignedPowerCriterionEquidistributionPositiveEntropy.timesPushforward m mu as m -> infinity in M. Proved unconditionally via SignedPowerCriterionEquidistributionPositiveEntropy.circle_criterion in SignedPowerCriterionEquidistributionPositiveEntropy/Decay.lean without external theorem premises."
+    },
+    {
+      "id": "C2",
+      "is_main": true,
+      "informal_statement": "> The following conditions are equivalent.\n>\n> * **(A)** For every integer \\(D>0\\) and integer \\(R\\ge1\\), only finitely many \\(m\\in M\\) have \\(s_p(Dm)\\le R\\).\n> * **(C)** For every \\(d,B,\\delta\\) as above with \\(0^d\\in B\\), the Hausdorff and packing dimensions of \\(E_\\infty\\) and \\(E_{\\rm all}\\) are all \\(\\min(1,\\delta/U)\\). [Theorem context: The signed-power equivalences and the shifted bounds, with no external hypothesis.]",
+      "lean_theorem": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences",
+      "lean_statement_sha256": "2829eaa3406f64333d1ab3ba3210cb986e71a80d221dc71c3cc241119ad6de2a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SignedPowerCriterionEquidistributionPositiveEntropy.Sanity.signedPowerEquivalences_nonvacuous",
+      "justification": "Conjunct 2 of SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences (also conjunct 2 of SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion) formalizes (A) <-> (C) verbatim. Quantifiers cover all d >= 1, nonempty proper W subseteq (Fin d -> Fin p) containing the all-zeros word, delta in [0, 1], and both E in {SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M W delta, SignedPowerCriterionEquidistributionPositiveEntropy.visitsAll p M W delta}. SignedPowerCriterionEquidistributionPositiveEntropy.digit, SignedPowerCriterionEquidistributionPositiveEntropy.upperCost, SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost, dimH on PadicInt p, SignedPowerCriterionEquidistributionPositiveEntropy.upperBoxDim, and SignedPowerCriterionEquidistributionPositiveEntropy.packingDim match the p-adic digit, cost, and dimension definitions verbatim, with ENNReal.ofReal (min 1 (delta / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W)) matching min(1, delta / U). Proved unconditionally via SignedPowerCriterionEquidistributionPositiveEntropy.dimension_criteria in SignedPowerCriterionEquidistributionPositiveEntropy/Main.lean without external theorem premises."
+    },
+    {
+      "id": "C3",
+      "is_main": true,
+      "informal_statement": "It suffices in (C) to require the Hausdorff dimension upper bound for \\(E_\\infty\\) for the single target \\(d=2,\\ B=\\{(a,a):a\\in\\mathcal D\\}\\), for all \\(\\delta\\). [Theorem context: The signed-power equivalences and the shifted bounds, with no external hypothesis.]",
+      "lean_theorem": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences",
+      "lean_statement_sha256": "2829eaa3406f64333d1ab3ba3210cb986e71a80d221dc71c3cc241119ad6de2a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SignedPowerCriterionEquidistributionPositiveEntropy.Sanity.signedPowerEquivalences_nonvacuous",
+      "justification": "Conjunct 3 of SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences (also conjunct 3 of SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion) states the equivalence of (A) with the Hausdorff dimension upper bound dimH (SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M (SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs p) delta) <= ENNReal.ofReal (min 1 (delta / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p (SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs p))) for all delta in [0, 1]. Combined with conjunct 2 ((A) <-> (C)), this matches the source statement exactly. Proved unconditionally via SignedPowerCriterionEquidistributionPositiveEntropy.dimension_criteria in SignedPowerCriterionEquidistributionPositiveEntropy/Main.lean, using SignedPowerCriterionEquidistributionPositiveEntropy.diagonal_of_dimension in SignedPowerCriterionEquidistributionPositiveEntropy/Bounds.lean and SignedPowerCriterionEquidistributionPositiveEntropy.diagonal_implies_escape in SignedPowerCriterionEquidistributionPositiveEntropy/Diagonal.lean, without external theorem premises."
+    },
+    {
+      "id": "C4",
+      "is_main": true,
+      "informal_statement": "> Under (A), for arbitrary \\(B\\) as above and any fixed sets \\(J_m\\subseteq\\mathbb Z_p\\) of packing dimension zero, the set\n> \\[\n>  E_J=\\{x:\\text{for infinitely many }m\\in M\\text{ there exists }b\\in J_m\n>                        \\text{ with }C(mx+b)\\le\\delta\\}\n> \\]\n> is empty for \\(\\delta<c\\), and both its dimensions are bounded above by\n> \\[\n>  F_B(\\delta)=\\max\\{0,\\min\\{1,(\\delta-c)/(U-c)\\}\\}.\n> \\]\n> In particular this gives the upper bound \\(\\min(1,\\delta/U)\\). [Theorem context: The signed-power equivalences and the shifted bounds, with no external hypothesis.]",
+      "lean_theorem": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences",
+      "lean_statement_sha256": "2829eaa3406f64333d1ab3ba3210cb986e71a80d221dc71c3cc241119ad6de2a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SignedPowerCriterionEquidistributionPositiveEntropy.Sanity.signedPowerEquivalences_nonvacuous",
+      "justification": "Conjunct 4 of SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences (also conjunct 4 of SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion) takes (A) as its premise and quantifies over all d >= 1, arbitrary nonempty proper W subseteq (Fin d -> Fin p) without requiring the all-zeros word in W, delta in [0, 1], and J : Nat -> Set (PadicInt p) satisfying SignedPowerCriterionEquidistributionPositiveEntropy.packingDim (J m) = 0 for all m in M. With E := SignedPowerCriterionEquidistributionPositiveEntropy.shiftedVisitsInf p M W delta J, c := SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost p W, and F := max 0 (min 1 ((delta - c) / (SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W - c))), it asserts (delta < c -> E = empty), dimH E <= ENNReal.ofReal F, SignedPowerCriterionEquidistributionPositiveEntropy.packingDim E <= ENNReal.ofReal F, and F <= min 1 (delta / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W). Proved unconditionally via SignedPowerCriterionEquidistributionPositiveEntropy.shifted_upper in SignedPowerCriterionEquidistributionPositiveEntropy/Main.lean without external theorem premises."
+    },
+    {
+      "id": "C5",
+      "is_main": true,
+      "informal_statement": "If the prime divisors of the elements of \\(M\\) belong to a fixed finite set \\(S\\) of primes excluding \\(p\\), then (A) holds and both dimensions of \\(E_\\infty\\) equal \\(F_B(\\delta)\\) for every \\(B\\). [Theorem context: The main equivalences, diagonal test, shifted bounds, finite prime support implication and ternary specialization, with no external hypothesis.]",
+      "lean_theorem": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion",
+      "lean_statement_sha256": "bcc2d42be21af1ea7a9435d275649f9a4e484e97402ed3f41a162778ab20f97c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SignedPowerCriterionEquidistributionPositiveEntropy.Sanity.signedPowerCriterion_nonvacuous",
+      "justification": "Conjunct 5 of SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion assumes the existence of a finite set S : Finset Nat of primes with p not in S containing every prime divisor of every m in M, and concludes both (A) and, for every d >= 1, nonempty proper W subseteq (Fin d -> Fin p) (without requiring the all-zeros word in W), and delta in [0, 1], dimH (SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M W delta) = ENNReal.ofReal F and SignedPowerCriterionEquidistributionPositiveEntropy.packingDim (SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M W delta) = ENNReal.ofReal F. Proved unconditionally in SignedPowerCriterionEquidistributionPositiveEntropy/Assembly.lean using SignedPowerCriterionEquidistributionPositiveEntropy.unit_equation_obstruction, SignedPowerCriterionEquidistributionPositiveEntropy.rational_unit_finiteness (from NumberField.finite_setOf_sum_mem_eq_one in DiophantineApproximation/UnitEquationSeveral.lean), and SignedPowerCriterionEquidistributionPositiveEntropy.support_dimension_of_escape, without taking any published theorem as a premise."
+    },
+    {
+      "id": "C6",
+      "is_main": true,
+      "informal_statement": "In particular for \\(p=3,\\ M=\\{2^n:n\\ge0\\},\\ B=\\{0,1\\}\\) the four dimensions in (C) are \\(\\min(1,3\\delta)\\). [Theorem context: The main equivalences, diagonal test, shifted bounds, finite prime support implication and ternary specialization, with no external hypothesis.]",
+      "lean_theorem": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion",
+      "lean_statement_sha256": "bcc2d42be21af1ea7a9435d275649f9a4e484e97402ed3f41a162778ab20f97c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SignedPowerCriterionEquidistributionPositiveEntropy.Sanity.signedPowerCriterion_nonvacuous",
+      "justification": "Conjunct 6 of SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion quantifies over all delta in [0, 1] with P := Set.range (fun n : Nat => 2 ^ n) (including n = 0, so 2^0 = 1) and W := {w : Fin 1 -> Fin 3 | w 0 != 2} (identifying 1-letter words with digits {0, 1}), and asserts dimH E = ENNReal.ofReal (min 1 (3 * delta)) and SignedPowerCriterionEquidistributionPositiveEntropy.packingDim E = ENNReal.ofReal (min 1 (3 * delta)) for both E in {SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf 3 P W delta, SignedPowerCriterionEquidistributionPositiveEntropy.visitsAll 3 P W delta}. Although nested under the outer (p, M) binders of SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion, those binders are nonvacuous (witnessed by SignedPowerCriterionEquidistributionPositiveEntropy.Sanity.signedPowerCriterion_nonvacuous), making the statement logically equivalent to the standalone specialization. Proved unconditionally in SignedPowerCriterionEquidistributionPositiveEntropy/Assembly.lean via SignedPowerCriterionEquidistributionPositiveEntropy.rational_unit_finiteness and SignedPowerCriterionEquidistributionPositiveEntropy.ternary_of_escape without external theorem premises."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.digit",
+      "kind": "division_operator",
+      "justification": "SignedPowerCriterionEquidistributionPositiveEntropy.digit takes [hp : Fact p.Prime], guaranteeing p >= 2 and p ^ j > 0 for every j : Nat, so Euclidean division of (PadicInt.toZModPow (j + 1) y).val by p ^ j never divides by zero and extracts the exact j-th base-p digit."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.digit",
+      "kind": "modulo_operator",
+      "justification": "SignedPowerCriterionEquidistributionPositiveEntropy.digit takes [hp : Fact p.Prime], so p > 0 and Nat.mod_lt _ hp.out.pos bounds the remainder modulo p strictly below p, giving the exact base-p digit in Fin p."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase",
+      "kind": "division_operator",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase, the real denominator is (n + 1 : Real), which is at least 1 for every n : Nat, so division by zero cannot occur."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase",
+      "kind": "junk_value_api",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase, Real.logb p 0 = 0 gives -(0 * Real.logb p 0) = 0, matching the standard 0 log 0 = 0 convention. Under [Fact p.Prime] in SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences and SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion, p >= 2 so Real.log p > 0 and every summand is nonnegative for a in [0, 1]. iInf and iSup operate in the complete lattice ENNReal, where the empty supremum at k = 0 is 0 and does not distort the supremum over finite measurable partitions."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost",
+      "kind": "division_operator",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost, the real denominator is (n + 1 : Real) >= 1 for every n : Nat, so division by zero never occurs."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost",
+      "kind": "junk_value_api",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost, the definition itself takes p : Nat without a primality assumption (at p = 0 the defining set is empty and real sInf returns 0). Under [Fact p.Prime] in SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences and SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion, Fin p is nonempty (0 : Fin p exists), so the set of periodic mean costs is nonempty and contained in [0, 1]; sInf therefore returns the genuine infimum, which is attained by SignedPowerCriterionEquidistributionPositiveEntropy.cycle_attained whenever 1 <= d."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost",
+      "kind": "modulo_operator",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost, the modulus is n + 1 >= 1 for every n : Nat, so modulo by zero never occurs and (j + i.val) % (n + 1) implements cyclic wraparound exactly."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.packingDim",
+      "kind": "junk_value_api",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.packingDim, iInf and iSup operate in the complete lattice ENNReal; the constant cover fun _ => Set.univ always satisfies E subseteq union_i V i, so the infimum is over a nonempty family of countable covers with values in [0, 1]."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion",
+      "kind": "division_operator",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion, every real division delta / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W occurs under [Fact p.Prime], 1 <= d, and W != Set.univ (including SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs p), where SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W > 0; every division (delta - c) / (SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W - c) occurs under [Fact p.Prime], 1 <= d, W.Nonempty, and W != Set.univ, where SignedPowerCriterionEquidistributionPositiveEntropy.cycle_lt_uniform ensures SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W - c > 0."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on let F := max 0 (min 1 ((delta - c) / (SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W - c))) in SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion: delta, c, and SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W all have type Real, so no natural-number subtraction occurs."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences",
+      "kind": "division_operator",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences, every real division delta / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W occurs under [Fact p.Prime], 1 <= d, and W != Set.univ (including SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs p), where SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W > 0; every division (delta - c) / (SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W - c) occurs under [Fact p.Prime], 1 <= d, W.Nonempty, and W != Set.univ, where SignedPowerCriterionEquidistributionPositiveEntropy.cycle_lt_uniform ensures SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W - c > 0."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on let F := max 0 (min 1 ((delta - c) / (SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W - c))) in SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences: delta, c, and SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W all have type Real, so no natural-number subtraction occurs."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerWeight",
+      "kind": "junk_value_api",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerWeight, (p : Int) ^ 0 = 1 for every p : Nat, so every n : Int is a sum of |n| copies of +- p ^ 0. The set of lengths is therefore always nonempty, so Nat.sInf never falls back to an empty-set default (returning 0 iff n = 0 via the empty sum)."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost",
+      "kind": "division_operator",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost, the definition itself takes p : Nat without a primality assumption (at p = 0 and d >= 1 real division by 0 returns 0). Under [Fact p.Prime] in SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences and SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion, (p : Real) ^ d > 0 for every d : Nat, so division by zero never occurs."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost",
+      "kind": "junk_value_api",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost, the domain Fin d -> Fin p is finite for every d, p : Nat, so Set.ncard W is always the exact finite cardinality |W| and never triggers the infinite-set zero default."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on 1 - (W.ncard : Real) / (p : Real) ^ d in SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost: the subtraction is in Real, not Nat."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.upperBoxDim",
+      "kind": "division_operator",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.upperBoxDim, real division by N = 0 gives 0, which does not affect Filter.limsup along Filter.atTop; for all N >= 1 the denominator (N : Real) is positive and the sequence is bounded in [0, 1] under [Fact p.Prime]."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.upperBoxDim",
+      "kind": "junk_value_api",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.upperBoxDim, the image PadicInt.toZModPow N '' E lies in the finite type ZMod (p ^ N) (since [Fact p.Prime] guarantees p ^ N > 0), so Set.ncard is exact cardinality. For E = empty, Real.logb p 0 = 0 gives SignedPowerCriterionEquidistributionPositiveEntropy.upperBoxDim empty = 0, matching the specification that the empty set has dimension zero. For nonempty E and N >= 1, 1 <= ncard <= p ^ N so Real.logb p ncard / N lies in [0, 1]."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.upperCost",
+      "kind": "division_operator",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.upperCost, real division by N = 0 gives 0, which does not affect Filter.limsup along Filter.atTop; for all N >= 1 and 1 <= d the denominator (N : Real) is positive and the ratio lies in [0, 1]."
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.upperCost",
+      "kind": "nat_truncating_sub",
+      "justification": "In SignedPowerCriterionEquidistributionPositiveEntropy.upperCost, N + 1 - d uses truncated Nat subtraction: for N < d (with 1 <= d) it evaluates to 0 so Finset.range 0 = empty, matching {0 <= j <= N - d} = empty, and for N >= d it equals N - d + 1, enumerating exactly {0, ..., N - d}. For d = 0 (outside the theorem hypothesis 1 <= d) it evaluates to N + 1."
+    }
+  ],
+  "external_hypotheses": [],
+  "open_problems": [],
+  "shipped_source_files": 104
+}

@@ -1,0 +1,30 @@
+name = "SignedPowerCriterionEquidistributionPositiveEntropy"
+version = "0.1.0"
+defaultTargets = ["SignedPowerCriterionEquidistributionPositiveEntropy", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "SignedPowerCriterionEquidistributionPositiveEntropy"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+# Vendored from github.com/rwst/Subspace-Theorems at e345643 (Apache-2.0,
+# Ralf Stephan): the import closure of its unit equation theorem in several
+# variables, which proves `rational_unit_finiteness`. See README.md.
+[[lean_lib]]
+name = "ArithmeticHeights"
+
+[[lean_lib]]
+name = "DiophantineApproximation"

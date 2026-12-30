@@ -1,0 +1,89 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "e0a77d27384345bf194558d188ecbe549f9478b97b3649bec564293530ad4238",
+      "source_lines": 9,
+      "reader_sha256": "942b68751424b5a066bb290731ea1ddee74b3dbbf9910a473ddfa9239fe99837",
+      "reader_lines": 10,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "5835d6fb6e140e527c40d71a242d0add6d35352aa4432590f8f6d8bf27346f32",
+      "source_lines": 158,
+      "reader_sha256": "d8fb918176df4c777058a0a694c6b146bdaf5b7e41d69f9f17249efc7cb49eee",
+      "reader_lines": 160,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "SignedPowerCriterionEquidistributionPositiveEntropy/UnitEquation.lean",
+      "source_sha256": "faf8f6ec1d96ba1db27feaff348c41f37c6277dcc3947e74c5cdb20e08479790",
+      "source_lines": 63,
+      "reader_sha256": "faf8f6ec1d96ba1db27feaff348c41f37c6277dcc3947e74c5cdb20e08479790",
+      "reader_lines": 63,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "0687a16c384c670ada935c65d69242df0d9ce6efb17e778b1be52ceb17325ab7",
+      "dossier_code_sha256": "b35c087d4074a191c8eb34f4d3de165e667a2005977ed2ccdc8a400e6c76acab",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "SignedPowerCriterionEquidistributionPositiveEntropy/fidelity-packet-record.json",
+      "source_sha256": "612992eba8b0691bc54d2a1d9b48ed4acabe502c1abc990ae9100041b10e596f",
+      "source_lines": 166,
+      "reader_sha256": "bb4b84937bc5f5bac6a500d662b3c0464cdadee9e28db40516953270c16afa7f",
+      "reader_lines": 161,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "SignedPowerCriterionEquidistributionPositiveEntropy/fidelity.json",
+      "source_sha256": "adbeb8d12777374709d4ec72878976ef3dda95715f7bac9033a2b8b806ec8b46",
+      "source_lines": 209,
+      "reader_sha256": "b017fbd310bc79dc31a552ac4d1cab3100d0fb01aba4de17d27afa2833eba9e2",
+      "reader_lines": 192,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+    },
+    {
+      "path": "SignedPowerCriterionEquidistributionPositiveEntropy/receipt.json",
+      "source_sha256": "c1c517c9b2aa940248318561241020f3c967eb9e47744d47deba4cd02e807e8d",
+      "source_lines": 6633,
+      "reader_sha256": "c9cfca79b4c3b3857acb853bc0b3b2b9e71a4545566f0f7eaf454dc1c5888719",
+      "reader_lines": 6157,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "4f829e6e7705ecaf9fa1da7c9eba123b3d15334b45952078bae8aebaa738d8ba",
+      "source_lines": 316,
+      "reader_sha256": "4e2a69fe50602aa62f7418d53575f8f13574bdf7d4146e41692b0fd14596b598",
+      "reader_lines": 316,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "sources/proof.md",
+      "source_sha256": "df64eeca73babd7c120398b71c98701ba5b07bfc8e25437d36c2a9da93f03125",
+      "source_lines": 437,
+      "reader_sha256": "20b6f1f28532d8baed9778071b57852b094aff27a295dbdda328512d2690ece1",
+      "reader_lines": 438,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

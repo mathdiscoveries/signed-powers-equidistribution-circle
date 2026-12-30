@@ -1,0 +1,313 @@
+{
+  "definitions": [
+    {
+      "equations": [
+        {
+          "name": "SignedPowerCriterionEquidistributionPositiveEntropy.circleLebesgue.eq_1",
+          "statement": "SignedPowerCriterionEquidistributionPositiveEntropy.circleLebesgue = ⟨AddCircle.haarAddCircle, SignedPowerCriterionEquidistributionPositiveEntropy.circleLebesgue._proof_2⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.circleLebesgue",
+      "type": "MeasureTheory.ProbabilityMeasure (AddCircle 1)",
+      "value": "⟨AddCircle.haarAddCircle, SignedPowerCriterionEquidistributionPositiveEntropy.circleLebesgue._proof_2⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs.eq_1",
+          "statement": "∀ (p : ℕ), SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs p = {w : Fin 2 → Fin p | w 0 = w 1}"
+        }
+      ],
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs",
+      "type": "(p : ℕ) → Set (Fin 2 → Fin p)",
+      "value": "fun (p : ℕ) => {w : Fin 2 → Fin p | w 0 = w 1}"
+    },
+    {
+      "equations": [
+        {
+          "name": "SignedPowerCriterionEquidistributionPositiveEntropy.digit.eq_1",
+          "statement": "∀ (p : ℕ) [hp : Fact (Nat.Prime p)] (y : ℤ_[p]) (j : ℕ), SignedPowerCriterionEquidistributionPositiveEntropy.digit p y j = ⟨((PadicInt.toZModPow (j + 1) : ℤ_[p] → ZMod (p ^ (j + 1))) y).val / p ^ j % p, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.digit",
+      "type": "(p : ℕ) → [hp : Fact (Nat.Prime p)] → ℤ_[p] → ℕ → Fin p",
+      "value": "fun (p : ℕ) [Fact (Nat.Prime p)] (y : ℤ_[p]) (j : ℕ) => ⟨((PadicInt.toZModPow (j + 1)) y).val / p ^ j % p, ⋯⟩",
+      "value_typed": "fun (p : ℕ) [Fact (Nat.Prime p)] (y : ℤ_[p]) (j : ℕ) =>\n  ⟨((PadicInt.toZModPow (j + 1) : ℤ_[p] → ZMod (p ^ (j + 1))) y).val / p ^ j % p, ⋯⟩"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase",
+      "type": "ℕ → (AddCircle 1 → AddCircle 1) → MeasureTheory.ProbabilityMeasure (AddCircle 1) → ENNReal",
+      "value": "fun (p : ℕ) (T : AddCircle 1 → AddCircle 1) (μ : MeasureTheory.ProbabilityMeasure (AddCircle 1)) =>\n  ⨆ (k : ℕ),\n    ⨆ (f : AddCircle 1 → Fin k),\n      ⨆ (_ : Measurable f),\n        ⨅ (n : ℕ),\n          ENNReal.ofReal\n            ((∑ w : Fin (n + 1) → Fin k,\n                have a := (↑μ).real {z : AddCircle 1 | (fun (i : Fin (n + 1)) => f (T^[↑i] z)) = w};\n                -(a * Real.logb (↑p) a)) /\n              (↑n + 1))",
+      "value_typed": "fun (p : ℕ) (T : AddCircle 1 → AddCircle 1) (μ : MeasureTheory.ProbabilityMeasure (AddCircle 1)) =>\n  ⨆ (k : ℕ),\n    ⨆ (f : AddCircle 1 → Fin k),\n      ⨆ (_ : Measurable f),\n        ⨅ (n : ℕ),\n          ENNReal.ofReal\n            ((∑ w : Fin (n + 1) → Fin k,\n                have a :=\n                  (↑μ : MeasureTheory.Measure (AddCircle 1)).real\n                    {z : AddCircle 1 | (fun (i : Fin (n + 1)) => f (T^[(↑i : ℕ)] z)) = w};\n                -(a * Real.logb (↑p : ℝ) a)) /\n              ((↑n : ℝ) + 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost",
+      "type": "(p : ℕ) → {d : ℕ} → Set (Fin d → Fin p) → ℝ",
+      "value": "fun (p : ℕ) {d : ℕ} (W : Set (Fin d → Fin p)) =>\n  sInf\n    {a : ℝ |\n      ∃ (n : ℕ) (w : ℕ → Fin p),\n        a = ↑{j ∈ Finset.range (n + 1) | (fun (i : Fin d) => w ((j + ↑i) % (n + 1))) ∉ W}.card / (↑n + 1)}",
+      "value_typed": "fun (p : ℕ) {d : ℕ} (W : Set (Fin d → Fin p)) =>\n  sInf\n    {a : ℝ |\n      ∃ (n : ℕ) (w : ℕ → Fin p),\n        a =\n          (↑{j ∈ Finset.range (n + 1) | (fun (i : Fin d) => w ((j + (↑i : ℕ)) % (n + 1))) ∉ W}.card : ℝ) /\n            ((↑n : ℝ) + 1)}"
+    },
+    {
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.packingDim",
+      "type": "{p : ℕ} → [inst : Fact (Nat.Prime p)] → Set ℤ_[p] → ENNReal",
+      "value": "fun {p : ℕ} [Fact (Nat.Prime p)] (E : Set ℤ_[p]) =>\n  ⨅ (V : ℕ → Set ℤ_[p]),\n    ⨅ (_ : E ⊆ ⋃ (i : ℕ), V i), ⨆ (i : ℕ), SignedPowerCriterionEquidistributionPositiveEntropy.upperBoxDim (V i)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ_[p]"
+      ],
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.shiftedVisitsInf",
+      "type": "(p : ℕ) → [inst : Fact (Nat.Prime p)] → Set ℕ → {d : ℕ} → Set (Fin d → Fin p) → ℝ → (ℕ → Set ℤ_[p]) → Set ℤ_[p]",
+      "value": "fun (p : ℕ) [Fact (Nat.Prime p)] (M : Set ℕ) {d : ℕ} (W : Set (Fin d → Fin p)) (δ : ℝ) (J : ℕ → Set ℤ_[p]) =>\n  {x : ℤ_[p] |\n    {m : ℕ |\n        m ∈ M ∧ ∃ b ∈ J m, SignedPowerCriterionEquidistributionPositiveEntropy.upperCost p W (↑m * x + b) ≤ δ}.Infinite}",
+      "value_typed": "fun (p : ℕ) [Fact (Nat.Prime p)] (M : Set ℕ) {d : ℕ} (W : Set (Fin d → Fin p)) (δ : ℝ) (J : ℕ → Set ℤ_[p]) =>\n  {x : ℤ_[p] |\n    {m : ℕ |\n        m ∈ M ∧\n          ∃ b ∈ J m,\n            SignedPowerCriterionEquidistributionPositiveEntropy.upperCost p W ((↑m : ℤ_[p]) * x + b) ≤ δ}.Infinite}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerWeight",
+      "type": "ℕ → ℤ → ℕ",
+      "value": "fun (p : ℕ) (n : ℤ) =>\n  sInf {r : ℕ | ∃ (e : Fin r → ℕ) (neg : Fin r → Bool), (∑ i : Fin r, if neg i = true then -↑p ^ e i else ↑p ^ e i) = n}",
+      "value_typed": "fun (p : ℕ) (n : ℤ) =>\n  sInf\n    {r : ℕ |\n      ∃ (e : Fin r → ℕ) (neg : Fin r → Bool),\n        (∑ i : Fin r, if neg i = true then -(↑p : ℤ) ^ e i else (↑p : ℤ) ^ e i) = n}"
+    },
+    {
+      "equations": [
+        {
+          "name": "SignedPowerCriterionEquidistributionPositiveEntropy.timesMap.eq_1",
+          "statement": "∀ (m : ℕ) (z : AddCircle 1), SignedPowerCriterionEquidistributionPositiveEntropy.timesMap m z = m • z"
+        }
+      ],
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.timesMap",
+      "type": "ℕ → AddCircle 1 → AddCircle 1",
+      "value": "fun (m : ℕ) (z : AddCircle 1) => m • z"
+    },
+    {
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.timesPushforward",
+      "type": "ℕ → MeasureTheory.ProbabilityMeasure (AddCircle 1) → MeasureTheory.ProbabilityMeasure (AddCircle 1)",
+      "value": "fun (m : ℕ) (μ : MeasureTheory.ProbabilityMeasure (AddCircle 1)) =>\n  μ.map (SignedPowerCriterionEquidistributionPositiveEntropy.timesMap m)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost",
+      "type": "(p : ℕ) → {d : ℕ} → Set (Fin d → Fin p) → ℝ",
+      "value": "fun (p : ℕ) {d : ℕ} (W : Set (Fin d → Fin p)) => 1 - ↑W.ncard / ↑p ^ d",
+      "value_typed": "fun (p : ℕ) {d : ℕ} (W : Set (Fin d → Fin p)) => 1 - (↑W.ncard : ℝ) / (↑p : ℝ) ^ d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.upperBoxDim",
+      "type": "{p : ℕ} → [inst : Fact (Nat.Prime p)] → Set ℤ_[p] → ENNReal",
+      "value": "fun {p : ℕ} [Fact (Nat.Prime p)] (E : Set ℤ_[p]) =>\n  ENNReal.ofReal (Filter.limsup (fun (N : ℕ) => Real.logb ↑p ↑(⇑(PadicInt.toZModPow N) '' E).ncard / ↑N) Filter.atTop)",
+      "value_typed": "fun {p : ℕ} [Fact (Nat.Prime p)] (E : Set ℤ_[p]) =>\n  ENNReal.ofReal\n    (Filter.limsup\n      (fun (N : ℕ) =>\n        Real.logb (↑p : ℝ) (↑((⇑(PadicInt.toZModPow N) : ℤ_[p] → ZMod (p ^ N)) '' E).ncard : ℝ) / (↑N : ℝ))\n      Filter.atTop)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.upperCost",
+      "type": "(p : ℕ) → [inst : Fact (Nat.Prime p)] → {d : ℕ} → Set (Fin d → Fin p) → ℤ_[p] → ℝ",
+      "value": "fun (p : ℕ) [Fact (Nat.Prime p)] {d : ℕ} (W : Set (Fin d → Fin p)) (y : ℤ_[p]) =>\n  Filter.limsup\n    (fun (N : ℕ) =>\n      ↑{j ∈ Finset.range (N + 1 - d) |\n              (fun (i : Fin d) => SignedPowerCriterionEquidistributionPositiveEntropy.digit p y (j + ↑i)) ∉ W}.card /\n        ↑N)\n    Filter.atTop",
+      "value_typed": "fun (p : ℕ) [Fact (Nat.Prime p)] {d : ℕ} (W : Set (Fin d → Fin p)) (y : ℤ_[p]) =>\n  Filter.limsup\n    (fun (N : ℕ) =>\n      (↑{j ∈ Finset.range (N + 1 - d) |\n                (fun (i : Fin d) => SignedPowerCriterionEquidistributionPositiveEntropy.digit p y (j + (↑i : ℕ))) ∉\n                  W}.card :\n          ℝ) /\n        (↑N : ℝ))\n    Filter.atTop"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ_[p]"
+      ],
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.visitsAll",
+      "type": "(p : ℕ) → [inst : Fact (Nat.Prime p)] → Set ℕ → {d : ℕ} → Set (Fin d → Fin p) → ℝ → Set ℤ_[p]",
+      "value": "fun (p : ℕ) [Fact (Nat.Prime p)] (M : Set ℕ) {d : ℕ} (W : Set (Fin d → Fin p)) (δ : ℝ) =>\n  {x : ℤ_[p] | ∀ m ∈ M, SignedPowerCriterionEquidistributionPositiveEntropy.upperCost p W (↑m * x) ≤ δ}",
+      "value_typed": "fun (p : ℕ) [Fact (Nat.Prime p)] (M : Set ℕ) {d : ℕ} (W : Set (Fin d → Fin p)) (δ : ℝ) =>\n  {x : ℤ_[p] | ∀ m ∈ M, SignedPowerCriterionEquidistributionPositiveEntropy.upperCost p W ((↑m : ℤ_[p]) * x) ≤ δ}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ_[p]"
+      ],
+      "kind": "def",
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf",
+      "type": "(p : ℕ) → [inst : Fact (Nat.Prime p)] → Set ℕ → {d : ℕ} → Set (Fin d → Fin p) → ℝ → Set ℤ_[p]",
+      "value": "fun (p : ℕ) [Fact (Nat.Prime p)] (M : Set ℕ) {d : ℕ} (W : Set (Fin d → Fin p)) (δ : ℝ) =>\n  {x : ℤ_[p] |\n    {m : ℕ | m ∈ M ∧ SignedPowerCriterionEquidistributionPositiveEntropy.upperCost p W (↑m * x) ≤ δ}.Infinite}",
+      "value_typed": "fun (p : ℕ) [Fact (Nat.Prime p)] (M : Set ℕ) {d : ℕ} (W : Set (Fin d → Fin p)) (δ : ℝ) =>\n  {x : ℤ_[p] |\n    {m : ℕ | m ∈ M ∧ SignedPowerCriterionEquidistributionPositiveEntropy.upperCost p W ((↑m : ℤ_[p]) * x) ≤ δ}.Infinite}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.digit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.digit",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase",
+      "details": [
+        "Real.logb",
+        "iInf",
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.packingDim",
+      "details": [
+        "iInf",
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerWeight",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.upperBoxDim",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.upperBoxDim",
+      "details": [
+        "Real.logb",
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.upperCost",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SignedPowerCriterionEquidistributionPositiveEntropy.upperCost",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerCriterion",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (M : Set ℕ),\n  M.Infinite →\n    (∀ m ∈ M, 0 < m ∧ m.Coprime p) →\n      have A := ∀ (D R : ℕ), 0 < D → 1 ≤ R → {m : ℕ | m ∈ M ∧ SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerWeight p ↑(D * m) ≤ R}.Finite;\n      have B := ∀ (μ : MeasureTheory.ProbabilityMeasure (AddCircle 1)), Ergodic (SignedPowerCriterionEquidistributionPositiveEntropy.timesMap p) ↑μ → 0 < SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase p (SignedPowerCriterionEquidistributionPositiveEntropy.timesMap p) μ → Filter.Tendsto (fun (m : ℕ) => SignedPowerCriterionEquidistributionPositiveEntropy.timesPushforward m μ) (Filter.atTop ⊓ Filter.principal M) (nhds SignedPowerCriterionEquidistributionPositiveEntropy.circleLebesgue);\n      have C := ∀ (d : ℕ) (W : Set (Fin d → Fin p)) (δ : ℝ), 1 ≤ d → W.Nonempty → W ≠ Set.univ → (fun (x : Fin d) => 0) ∈ W → δ ∈ Set.Icc 0 1 → ∀ E ∈ {SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M W δ, SignedPowerCriterionEquidistributionPositiveEntropy.visitsAll p M W δ}, dimH E = ENNReal.ofReal (min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W)) ∧ SignedPowerCriterionEquidistributionPositiveEntropy.packingDim E = ENNReal.ofReal (min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W));\n      (A ↔ B) ∧\n        (A ↔ C) ∧\n          (A ↔ ∀ δ ∈ Set.Icc 0 1, dimH (SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M (SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs p) δ) ≤ ENNReal.ofReal (min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p (SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs p)))) ∧\n            (A →\n                ∀ (d : ℕ) (W : Set (Fin d → Fin p)) (δ : ℝ) (J : ℕ → Set ℤ_[p]),\n                  1 ≤ d →\n                    W.Nonempty →\n                      W ≠ Set.univ →\n                        δ ∈ Set.Icc 0 1 →\n                          (∀ m ∈ M, SignedPowerCriterionEquidistributionPositiveEntropy.packingDim (J m) = 0) →\n                            have E := SignedPowerCriterionEquidistributionPositiveEntropy.shiftedVisitsInf p M W δ J;\n                            have c := SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost p W;\n                            have F := max 0 (min 1 ((δ - c) / (SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W - c)));\n                            (δ < c → E = ∅) ∧ dimH E ≤ ENNReal.ofReal F ∧ SignedPowerCriterionEquidistributionPositiveEntropy.packingDim E ≤ ENNReal.ofReal F ∧ F ≤ min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W)) ∧\n              ((∃ (S : Finset ℕ), p ∉ S ∧ (∀ q ∈ S, Nat.Prime q) ∧ ∀ m ∈ M, ∀ (q : ℕ), Nat.Prime q → q ∣ m → q ∈ S) →\n                  A ∧\n                    ∀ (d : ℕ) (W : Set (Fin d → Fin p)) (δ : ℝ),\n                      1 ≤ d →\n                        W.Nonempty →\n                          W ≠ Set.univ →\n                            δ ∈ Set.Icc 0 1 →\n                              have c := SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost p W;\n                              have F := max 0 (min 1 ((δ - c) / (SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W - c)));\n                              dimH (SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M W δ) = ENNReal.ofReal F ∧ SignedPowerCriterionEquidistributionPositiveEntropy.packingDim (SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M W δ) = ENNReal.ofReal F) ∧\n                ∀ δ ∈ Set.Icc 0 1,\n                  have P := Set.range fun (n : ℕ) => 2 ^ n;\n                  have W := {w : Fin 1 → Fin 3 | w 0 ≠ 2};\n                  ∀ E ∈ {SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf 3 P W δ, SignedPowerCriterionEquidistributionPositiveEntropy.visitsAll 3 P W δ}, dimH E = ENNReal.ofReal (min 1 (3 * δ)) ∧ SignedPowerCriterionEquidistributionPositiveEntropy.packingDim E = ENNReal.ofReal (min 1 (3 * δ))",
+      "statement_sha256": "bcc2d42be21af1ea7a9435d275649f9a4e484e97402ed3f41a162778ab20f97c",
+      "statement_typed": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (M : Set ℕ),\n  M.Infinite →\n    (∀ m ∈ M, 0 < m ∧ m.Coprime p) →\n      have A := ∀ (D R : ℕ), 0 < D → 1 ≤ R → {m : ℕ | m ∈ M ∧ SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerWeight p (↑(D * m) : ℤ) ≤ R}.Finite;\n      have B := ∀ (μ : MeasureTheory.ProbabilityMeasure (AddCircle 1)), Ergodic (SignedPowerCriterionEquidistributionPositiveEntropy.timesMap p) (↑μ : MeasureTheory.Measure (AddCircle 1)) → 0 < SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase p (SignedPowerCriterionEquidistributionPositiveEntropy.timesMap p) μ → Filter.Tendsto (fun (m : ℕ) => SignedPowerCriterionEquidistributionPositiveEntropy.timesPushforward m μ) (Filter.atTop ⊓ Filter.principal M) (nhds SignedPowerCriterionEquidistributionPositiveEntropy.circleLebesgue);\n      have C := ∀ (d : ℕ) (W : Set (Fin d → Fin p)) (δ : ℝ), 1 ≤ d → W.Nonempty → W ≠ Set.univ → (fun (x : Fin d) => 0) ∈ W → δ ∈ Set.Icc 0 1 → ∀ E ∈ {SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M W δ, SignedPowerCriterionEquidistributionPositiveEntropy.visitsAll p M W δ}, dimH E = ENNReal.ofReal (min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W)) ∧ SignedPowerCriterionEquidistributionPositiveEntropy.packingDim E = ENNReal.ofReal (min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W));\n      (A ↔ B) ∧\n        (A ↔ C) ∧\n          (A ↔ ∀ δ ∈ Set.Icc 0 1, dimH (SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M (SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs p) δ) ≤ ENNReal.ofReal (min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p (SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs p)))) ∧\n            (A →\n                ∀ (d : ℕ) (W : Set (Fin d → Fin p)) (δ : ℝ) (J : ℕ → Set ℤ_[p]),\n                  1 ≤ d →\n                    W.Nonempty →\n                      W ≠ Set.univ →\n                        δ ∈ Set.Icc 0 1 →\n                          (∀ m ∈ M, SignedPowerCriterionEquidistributionPositiveEntropy.packingDim (J m) = 0) →\n                            have E := SignedPowerCriterionEquidistributionPositiveEntropy.shiftedVisitsInf p M W δ J;\n                            have c := SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost p W;\n                            have F := max 0 (min 1 ((δ - c) / (SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W - c)));\n                            (δ < c → E = ∅) ∧ dimH E ≤ ENNReal.ofReal F ∧ SignedPowerCriterionEquidistributionPositiveEntropy.packingDim E ≤ ENNReal.ofReal F ∧ F ≤ min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W)) ∧\n              ((∃ (S : Finset ℕ), p ∉ S ∧ (∀ q ∈ S, Nat.Prime q) ∧ ∀ m ∈ M, ∀ (q : ℕ), Nat.Prime q → q ∣ m → q ∈ S) →\n                  A ∧\n                    ∀ (d : ℕ) (W : Set (Fin d → Fin p)) (δ : ℝ),\n                      1 ≤ d →\n                        W.Nonempty →\n                          W ≠ Set.univ →\n                            δ ∈ Set.Icc 0 1 →\n                              have c := SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost p W;\n                              have F := max 0 (min 1 ((δ - c) / (SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W - c)));\n                              dimH (SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M W δ) = ENNReal.ofReal F ∧ SignedPowerCriterionEquidistributionPositiveEntropy.packingDim (SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M W δ) = ENNReal.ofReal F) ∧\n                ∀ δ ∈ Set.Icc 0 1,\n                  have P := Set.range fun (n : ℕ) => 2 ^ n;\n                  have W := {w : Fin 1 → Fin 3 | w 0 ≠ 2};\n                  ∀ E ∈ {SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf 3 P W δ, SignedPowerCriterionEquidistributionPositiveEntropy.visitsAll 3 P W δ}, dimH E = ENNReal.ofReal (min 1 (3 * δ)) ∧ SignedPowerCriterionEquidistributionPositiveEntropy.packingDim E = ENNReal.ofReal (min 1 (3 * δ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerEquivalences",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (M : Set ℕ),\n  M.Infinite →\n    (∀ m ∈ M, 0 < m ∧ m.Coprime p) →\n      have A := ∀ (D R : ℕ), 0 < D → 1 ≤ R → {m : ℕ | m ∈ M ∧ SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerWeight p ↑(D * m) ≤ R}.Finite;\n      have B := ∀ (μ : MeasureTheory.ProbabilityMeasure (AddCircle 1)), Ergodic (SignedPowerCriterionEquidistributionPositiveEntropy.timesMap p) ↑μ → 0 < SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase p (SignedPowerCriterionEquidistributionPositiveEntropy.timesMap p) μ → Filter.Tendsto (fun (m : ℕ) => SignedPowerCriterionEquidistributionPositiveEntropy.timesPushforward m μ) (Filter.atTop ⊓ Filter.principal M) (nhds SignedPowerCriterionEquidistributionPositiveEntropy.circleLebesgue);\n      have C := ∀ (d : ℕ) (W : Set (Fin d → Fin p)) (δ : ℝ), 1 ≤ d → W.Nonempty → W ≠ Set.univ → (fun (x : Fin d) => 0) ∈ W → δ ∈ Set.Icc 0 1 → ∀ E ∈ {SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M W δ, SignedPowerCriterionEquidistributionPositiveEntropy.visitsAll p M W δ}, dimH E = ENNReal.ofReal (min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W)) ∧ SignedPowerCriterionEquidistributionPositiveEntropy.packingDim E = ENNReal.ofReal (min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W));\n      (A ↔ B) ∧\n        (A ↔ C) ∧\n          (A ↔ ∀ δ ∈ Set.Icc 0 1, dimH (SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M (SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs p) δ) ≤ ENNReal.ofReal (min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p (SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs p)))) ∧\n            (A →\n              ∀ (d : ℕ) (W : Set (Fin d → Fin p)) (δ : ℝ) (J : ℕ → Set ℤ_[p]),\n                1 ≤ d →\n                  W.Nonempty →\n                    W ≠ Set.univ →\n                      δ ∈ Set.Icc 0 1 →\n                        (∀ m ∈ M, SignedPowerCriterionEquidistributionPositiveEntropy.packingDim (J m) = 0) →\n                          have E := SignedPowerCriterionEquidistributionPositiveEntropy.shiftedVisitsInf p M W δ J;\n                          have c := SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost p W;\n                          have F := max 0 (min 1 ((δ - c) / (SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W - c)));\n                          (δ < c → E = ∅) ∧ dimH E ≤ ENNReal.ofReal F ∧ SignedPowerCriterionEquidistributionPositiveEntropy.packingDim E ≤ ENNReal.ofReal F ∧ F ≤ min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W))",
+      "statement_sha256": "2829eaa3406f64333d1ab3ba3210cb986e71a80d221dc71c3cc241119ad6de2a",
+      "statement_typed": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (M : Set ℕ),\n  M.Infinite →\n    (∀ m ∈ M, 0 < m ∧ m.Coprime p) →\n      have A := ∀ (D R : ℕ), 0 < D → 1 ≤ R → {m : ℕ | m ∈ M ∧ SignedPowerCriterionEquidistributionPositiveEntropy.signedPowerWeight p (↑(D * m) : ℤ) ≤ R}.Finite;\n      have B := ∀ (μ : MeasureTheory.ProbabilityMeasure (AddCircle 1)), Ergodic (SignedPowerCriterionEquidistributionPositiveEntropy.timesMap p) (↑μ : MeasureTheory.Measure (AddCircle 1)) → 0 < SignedPowerCriterionEquidistributionPositiveEntropy.entropyBase p (SignedPowerCriterionEquidistributionPositiveEntropy.timesMap p) μ → Filter.Tendsto (fun (m : ℕ) => SignedPowerCriterionEquidistributionPositiveEntropy.timesPushforward m μ) (Filter.atTop ⊓ Filter.principal M) (nhds SignedPowerCriterionEquidistributionPositiveEntropy.circleLebesgue);\n      have C := ∀ (d : ℕ) (W : Set (Fin d → Fin p)) (δ : ℝ), 1 ≤ d → W.Nonempty → W ≠ Set.univ → (fun (x : Fin d) => 0) ∈ W → δ ∈ Set.Icc 0 1 → ∀ E ∈ {SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M W δ, SignedPowerCriterionEquidistributionPositiveEntropy.visitsAll p M W δ}, dimH E = ENNReal.ofReal (min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W)) ∧ SignedPowerCriterionEquidistributionPositiveEntropy.packingDim E = ENNReal.ofReal (min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W));\n      (A ↔ B) ∧\n        (A ↔ C) ∧\n          (A ↔ ∀ δ ∈ Set.Icc 0 1, dimH (SignedPowerCriterionEquidistributionPositiveEntropy.visitsInf p M (SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs p) δ) ≤ ENNReal.ofReal (min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p (SignedPowerCriterionEquidistributionPositiveEntropy.diagonalPairs p)))) ∧\n            (A →\n              ∀ (d : ℕ) (W : Set (Fin d → Fin p)) (δ : ℝ) (J : ℕ → Set ℤ_[p]),\n                1 ≤ d →\n                  W.Nonempty →\n                    W ≠ Set.univ →\n                      δ ∈ Set.Icc 0 1 →\n                        (∀ m ∈ M, SignedPowerCriterionEquidistributionPositiveEntropy.packingDim (J m) = 0) →\n                          have E := SignedPowerCriterionEquidistributionPositiveEntropy.shiftedVisitsInf p M W δ J;\n                          have c := SignedPowerCriterionEquidistributionPositiveEntropy.minCycleCost p W;\n                          have F := max 0 (min 1 ((δ - c) / (SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W - c)));\n                          (δ < c → E = ∅) ∧ dimH E ≤ ENNReal.ofReal F ∧ SignedPowerCriterionEquidistributionPositiveEntropy.packingDim E ≤ ENNReal.ofReal F ∧ F ≤ min 1 (δ / SignedPowerCriterionEquidistributionPositiveEntropy.uniformCost p W))"
+    }
+  ]
+}

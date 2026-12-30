@@ -1,0 +1,316 @@
+version: "v0.4"
+project:
+  name: "Signed powers and equidistribution on the circle"
+  description: "Formalization of a signed-power condition, circle equidistribution and word frequencies in p-adic products. The finite prime support implication and ternary application use the rational case of the unit equation theorem, proved here from the Lean library Subspace-Theorems by Ralf Stephan, included in the package. Companion paper at https://mathdiscoveries.org/results/signed-powers-equidistribution-circle"
+  authors: ["Tyler B. Hughes"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Tyler B. Hughes"]
+classification:
+  arxiv: ["math.DS", "math.NT"]
+  msc2020: ["37A35", "11K16", "28A78"]
+sources:
+  - title: "Signed powers and equidistribution on the circle"
+    authors: ["Tyler B. Hughes"]
+    id: "https://doi.org/10.5281/zenodo.25785168"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25785168"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The six clauses are stated together in signedPowerCriterion. The first four are also proved in signedPowerEquivalences without the unit equation theorem. Companion page: https://mathdiscoveries.org/results/signed-powers-equidistribution-circle."
+  - title: "Linear equations in variables which lie in a multiplicative group"
+    authors: ["Jan-Hendrik Evertse", "Hans Peter Schlickewei", "Wolfgang M. Schmidt"]
+    id: "https://arxiv.org/abs/math/0409604"
+    type: paper
+    year: 2002
+    location: "Theorem 1.1"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "For finite prime support, this package's Section 9 absorbs the fixed nonzero coefficients into the rational units by adjoining the prime divisors of D to S ∪ {p}. The Lean proof unit_equation_obstruction reduces failure of signed-power escape under finite prime support to infinitely many nondegenerate solutions. The paper cites Theorem 1.1 for the finiteness input; Lean proves the rational case it needs, rational_unit_finiteness, from Subspace-Theorems, and does not prove the complex statement. DOI 10.2307/3062133."
+  - title: "Intersections of multiplicative translates of 3-adic Cantor sets"
+    authors: ["William C. Abram", "Jeffrey C. Lagarias"]
+    id: "arXiv:1308.3133"
+    type: paper
+    location: "Theorems 1.9 and 5.1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Positive dimension for infinitely many exact visits with unrestricted positive multipliers prime to three."
+  - title: "Intersections of multiplicative translates of 3-adic Cantor sets II: Two infinite families"
+    authors: ["William C. Abram", "Artem Bolshakov", "Jeffrey C. Lagarias"]
+    id: "arXiv:1508.05967"
+    type: paper
+    location: "Theorems 2.5 and 2.6"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Earlier Hausdorff upper bound for infinitely many exact visits by powers of two."
+  - title: "On two conjectures concerning the ternary digits of powers of two"
+    authors: ["Robert I. Saye"]
+    id: "arXiv:2202.13256"
+    type: paper
+    location: "https://arxiv.org/abs/2202.13256"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Saye checks two omission conjectures for powers of two using periods of their trailing ternary digits."
+  - title: "Ternary digits of powers of two"
+    authors: ["Xuyi Ren", "Christian Roettger"]
+    id: "arXiv:2511.03861"
+    type: paper
+    location: "https://arxiv.org/abs/2511.03861"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Ren and Roettger study finite ternary blocks in powers of two and averages for leading digits."
+  - title: "Powers in prime bases and a problem on central binomial coefficients"
+    authors: ["Sebastian Tim Holdum", "Frederik Ravn Klausen", "Peter Michael Reichstein Rasmussen"]
+    id: "arXiv:2601.09510"
+    type: paper
+    location: "https://arxiv.org/abs/2601.09510"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Holdum, Klausen and Rasmussen count exponents for which a power has few digits above half the prime base."
+  - title: "Zero dimension for the real exceptional set and vanishing 3-adic nesting constants"
+    authors: ["Timofei Iuzhakov"]
+    id: "https://github.com/ppadfoot/lagarias-zero-dimension"
+    type: paper
+    location: "https://github.com/ppadfoot/lagarias-zero-dimension"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Iuzhakov proves zero Hausdorff and packing dimensions for dyadic exact omission of the ternary digit 2 (Theorem 1.1 and Corollary 6.2) and treats exact omission, including moving targets with prescribed shifts; his uniform affine estimate (Proposition 9.2) also yields the zero-frequency endpoint (δ = 0) by sparse corrections. Conjunct 6 of signedPowerCriterion extends this ternary powers-of-two endpoint to all budgets δ ∈ [0, 1] with Hausdorff and packing dimensions min(1, 3δ) for both infinitely many and all visits; conjunct 4 of signedPowerEquivalences (and of signedPowerCriterion) gives emptiness below the minimum cycle cost and shifted dimension upper bounds under (A) for every prime p, infinite M of positive integers coprime to p, d ≥ 1, nonempty proper W ⊆ {0, …, p − 1}^d, δ ∈ [0, 1], and shift sets J m of packing dimension zero for all m ∈ M. Both are proved here independently without using Iuzhakov's estimate (using signed-power selection and conditional resampling for the upper bounds, and rational_unit_finiteness for (A) in conjunct 6)."
+  - title: "Around Furstenberg's times $p$, times $q$ conjecture: times $p$-invariant measures with some large Fourier coefficients"
+    authors:
+      - "Catalin Badea"
+      - "Sophie Grivaux"
+    id: "arXiv:2303.01089"
+    type: paper
+    location: "https://arxiv.org/abs/2303.01089"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorem 5.2 quotes the Blum–Epstein Fourier bounds for Bernoulli laws with positive weights whose digit polynomial has no zero on the unit circle."
+  - title: "Ternary expansions of powers of 2"
+    authors:
+      - "Jeffrey C. Lagarias"
+    id: "arXiv:math/0512006"
+    type: paper
+    location: "https://arxiv.org/abs/math/0512006"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Conjecture B asks about infinitely many exact visits by powers of two."
+  - title: "Entropy of convolutions on the circle"
+    authors:
+      - "Elon Lindenstrauss"
+      - "David Meiri"
+      - "Yuval Peres"
+    id: "arXiv:math/9905213"
+    type: paper
+    location: "https://arxiv.org/abs/math/9905213"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorems 1.4 and 1.5 concern averaged convergence under a collision exponent condition."
+  - title: "Rudolph–Johnson without dynamics: endomorphic rigidity on the circle"
+    authors: ["Peter Burton", "Kate Juschenko"]
+    id: "arXiv:2610.07317"
+    type: paper
+    location: "https://arxiv.org/abs/2610.07317"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Weak limits of pushforwards along sublacunary sets of multipliers, without invariance."
+  - title: "Entropy and uniform distribution of orbits in $\\mathbb T^d$"
+    authors: ["David Meiri"]
+    id: "https://doi.org/10.1007/BF02780327"
+    type: paper
+    location: "Israel Journal of Mathematics 105 (1998), 155–183"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Uniform distribution of the orbits of almost every point under invariant measures of positive entropy, as reported by Lindenstrauss, Meiri and Peres and in the zbMATH review. The original work was not read."
+  - title: "Convergence under $\\times_q$ of $\\times_p$ invariant measures on the circle"
+    authors: ["Aimee S. A. Johnson", "Daniel J. Rudolph"]
+    id: "https://doi.org/10.1006/aima.1995.1052"
+    type: paper
+    location: "Advances in Mathematics 115 (1995), 117–140"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Averaged convergence along powers of q, as reported by Badea and Grivaux. The original work was not read."
+  - title: "On the Fourier–Stieltjes coefficients of Cantor-type distributions"
+    authors: ["Julius R. Blum", "Bernard Epstein"]
+    id: "https://doi.org/10.1007/BF02756822"
+    type: paper
+    location: "Israel Journal of Mathematics 17 (1974), 35–45"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Fourier bounds for Bernoulli measures with positive weights whose digit polynomial has no zero on the unit circle, as reported by Badea and Grivaux. The original work was not read."
+  - title: "Subspace-Theorems"
+    authors: ["Ralf Stephan"]
+    id: "https://github.com/rwst/Subspace-Theorems/tree/e345643"
+    type: other
+    location: "Commit e345643, ArithmeticHeights and DiophantineApproximation"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The copied proof of NumberField.finite_setOf_sum_mem_eq_one supplies the unit equation theorem over number fields. The proof of rational_unit_finiteness specializes it to the rationals."
+  - title: "Heights in Diophantine Geometry"
+    authors: ["Enrico Bombieri", "Walter Gubler"]
+    type: book
+    id: "https://doi.org/10.1017/CBO9780511542879"
+    location: "Cambridge University Press (2006)"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The library treats these results as quoted in Ralf Stephan, Layer 3.4 (CauchyBinet.lean), Layer 6.2 (SubspaceTheorem.lean), Layer 6.5 (SubspaceGeneralPosition.lean), Layer 8.1 (UnitEquation.lean) and Layer 8.2 (UnitEquationSeveral.lean). Matrix.det_mul_eq_sum_plucker treats the Cauchy–Binet identity. The copied library treats the two-variable unit equation (NumberField.finite_setOf_unit_add_unit_eq_one), the Subspace Theorem with F = K (NumberField.exists_finset_submodule_of_approxProd_le) and general position (NumberField.exists_finset_submodule_of_generalProd_le). For the unit equation in several variables it proves NumberField.finite_setOf_sum_unit_eq_one and NumberField.finite_setOf_sum_mem_eq_one. The latter supplies rational_unit_finiteness. NumberField.exists_finite_forall_exists_mul_mem treats a corollary of it. The original work was not read."
+  - title: "Unit Equations in Diophantine Number Theory"
+    authors: ["Jan-Hendrik Evertse", "Kálmán Győry"]
+    id: "https://doi.org/10.1017/CBO9781316160749"
+    type: book
+    location: "Cambridge University Press (2015)"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The copied library treats unit equations as quoted in Ralf Stephan, Layer 8.1 (UnitEquation.lean) and Layer 8.2 (UnitEquationSeveral.lean). It treats the two-variable unit equation in NumberField.finite_setOf_unit_add_unit_eq_one and nondegenerate solutions in several variables in NumberField.finite_setOf_sum_unit_eq_one and NumberField.finite_setOf_sum_mem_eq_one. The last theorem is used in rational_unit_finiteness. The original work was not read."
+  - title: "Finiteness for the unit equation in several variables (Evertse)"
+    authors: ["Jan-Hendrik Evertse"]
+    type: other
+    location: "https://github.com/rwst/Subspace-Theorems/blob/e345643/DiophantineApproximation/UnitEquationSeveral.lean#L23-L27"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Finiteness of nondegenerate S-unit solutions as quoted in Ralf Stephan, Layer 8.2 (UnitEquationSeveral.lean). NumberField.finite_setOf_sum_unit_eq_one proves this form. The file gives the attribution without naming an original publication. The original work was not read."
+  - title: "Finiteness for the unit equation in several variables (van der Poorten–Schlickewei)"
+    authors: ["Alfred J. van der Poorten", "Hans Peter Schlickewei"]
+    type: other
+    location: "https://github.com/rwst/Subspace-Theorems/blob/e345643/DiophantineApproximation/UnitEquationSeveral.lean#L23-L27"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Finiteness of nondegenerate S-unit solutions as quoted in Ralf Stephan, Layer 8.2 (UnitEquationSeveral.lean). NumberField.finite_setOf_sum_unit_eq_one proves this form. The file gives the attribution without naming an original publication. The original work was not read."
+  - title: "Diophantine Approximations and Value Distribution Theory"
+    authors: ["Paul Vojta"]
+    id: "https://doi.org/10.1007/BFb0072989"
+    type: book
+    location: "Lecture Notes in Mathematics 1239, Springer (1987)"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The general-position Subspace Theorem as quoted in Ralf Stephan, Layer 6.5 (SubspaceGeneralPosition.lean), is proved in NumberField.exists_finset_submodule_of_generalProd_le and used in UnitEquationSeveral.lean. The original work was not read."
+  - title: "Simultaneous approximation to algebraic numbers by rationals"
+    authors: ["Wolfgang M. Schmidt"]
+    id: "https://doi.org/10.1007/BF02392334"
+    type: paper
+    location: "Acta Mathematica 125 (1970), 189–201"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The Subspace Theorem steps for the two systems as quoted in Ralf Stephan, Layer 7.3 (SimultaneousSubspaces.lean), are proved in Complex.exists_finset_submodule_of_norm_sum_mul_prod_le and Complex.exists_finset_submodule_of_abs_mul_prod_norm_le. The original paper was not read in full."
+  - title: "Sur la complexité des nombres algébriques"
+    authors: ["Boris Adamczewski", "Yann Bugeaud", "Florian Luca"]
+    id: "https://doi.org/10.1016/j.crma.2004.04.012"
+    type: paper
+    location: "Comptes Rendus Mathématique 339 (2004), 11–14"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Real.exists_finset_submodule_of_repetition proves the Subspace Theorem step for the stammering-sequence criterion as quoted in Ralf Stephan, Layer 7.4 (RepetitionSubspaces.lean). The original paper was not read."
+  - title: "On the complexity of algebraic numbers I. Expansions in integer bases"
+    authors: ["Boris Adamczewski", "Yann Bugeaud"]
+    id: "https://doi.org/10.4007/annals.2007.165.547"
+    type: paper
+    location: "Annals of Mathematics 165 (2007), 547–565"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Real.exists_finset_submodule_of_repetition proves the Subspace Theorem step for the stammering-sequence criterion as quoted in Ralf Stephan, Layer 7.4 (RepetitionSubspaces.lean). The original paper was not read."
+  - title: "The Cauchy-Binet identity (1812)"
+    authors: ["Augustin-Louis Cauchy", "Jacques Philippe Marie Binet"]
+    type: other
+    location: "https://doi.org/10.1017/CBO9780511542879.004"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The Cauchy–Binet identity as quoted in Ralf Stephan, Layer 3.4 (CauchyBinet.lean), is proved using exterior powers in exteriorPower.sum_plucker_mul_plucker and Matrix.det_mul_eq_sum_plucker. Stephan cites Bombieri and Gubler. The original works were not read."
+  - title: "An Introduction to the Geometry of Numbers"
+    authors: ["John William Scott Cassels"]
+    id: "https://doi.org/10.1007/978-3-642-62035-5"
+    type: book
+    location: "Springer (1959)"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The copied lattice proofs include ZLattice.exists_basis_adapted, ZLattice.exists_basis_mem_smul_successiveMinimum, ZLattice.exists_linearIndependent_gauge_eq_successiveMinimum, ZLattice.exists_basis_mem_span_int_of_gauge_lt, ZLattice.pow_mul_measure_inter_add_le and the two bounds ZLattice.covolume_le_prod_successiveMinimum_mul_measure and ZLattice.prod_successiveMinimum_mul_measure_le. The library uses the lattice results as quoted in Ralf Stephan, AdaptedBasis.lean (line 277), Layer 4.1 (SuccessiveMinima.lean), Layer 4.2 (MinkowskiSecond.lean and QuotientFubini.lean), Layer 4.3 (GramCovolume.lean) and Layer 4.6 (MinimaBasis.lean). The original work was not read."
+  - title: "Diophantine Approximation"
+    authors: ["Wolfgang M. Schmidt"]
+    id: "https://doi.org/10.1007/978-3-540-38645-2"
+    type: book
+    location: "Lecture Notes in Mathematics 785, Springer (1980)"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "A lemma as quoted in Ralf Stephan, Layer 3.6 (Nonarchimedean.lean), is cited for the exterior-power inequalities treated in exteriorPower.iSup_plucker_append_le and exteriorPower.iSup_plucker_append_append_mul_le. The original work was not read."
+  - title: "Inequalities for heights of algebraic subspaces and the Thue-Siegel principle"
+    authors: ["Thomas Struppeck", "Jeffrey D. Vaaler"]
+    id: "https://doi.org/10.1007/978-1-4612-3464-7_31"
+    type: paper
+    location: "Analytic Number Theory (Allerton Park, 1989), Birkhäuser (1990), 493-528"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The submodular height inequality as quoted in Ralf Stephan, Layer 3.6 (Nonarchimedean.lean), is treated locally in exteriorPower.iSup_plucker_append_append_mul_le and NumberField.FinitePlace.iSup_plucker_append_mul_le. The original work was not read."
+  - title: "Diophantine Geometry: An Introduction"
+    authors: ["Marc Hindry", "Joseph H. Silverman"]
+    id: "https://doi.org/10.1007/978-1-4612-1210-2"
+    type: book
+    location: "Graduate Texts in Mathematics 201, Springer (2000)"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The copied files treat Gauss’s lemma and Gelfond’s inequalities for heights (GaussLemma.lean and Gelfond.lean), projective Northcott finiteness over a fixed number field (Projectivization.finite_setOfPred_mulHeight_le), Plücker injectivity (Submodule.pluckerPoint_injective) and Siegel’s lemma over the rationals (BombieriVaalerRelative.lean). The library uses these results as quoted in Ralf Stephan, Layer 1.1 (Northcott.lean), Layer 2.2 (GaussLemma.lean), Layer 2.3 (Gelfond.lean), Layer 3.1 (Plucker.lean) and Layer 5.6 (BombieriVaalerRelative.lean). The original work was not read."
+  - title: "Advanced Topics in Computational Number Theory"
+    authors: ["Henri Cohen"]
+    type: book
+    location: "Springer (2000)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Cited in the copied files of Subspace-Theorems; not read."
+  - title: "Line counts and a census for the exceptions to ||(3/2)^n|| >= (3/4)^n, with an application to Waring's problem"
+    authors: ["Ralf Stephan"]
+    id: "https://doi.org/10.13140/RG.2.2.15019.20008"
+    type: paper
+    location: "Preprint (2026), doi:10.13140/RG.2.2.15019.20008"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The copied proofs adapt this preprint as quoted in Ralf Stephan, Layer 5.2 (MonomialDeviation.lean and SubspaceAuxiliary.lean), Layer 5.6 (SubspaceValueBound.lean and SubspaceKeyInequality.lean) and PenultimateMinimum.lean (lines 173–176, Steps IV and VI). They use it for the variance estimate and monomial count (Finset.sum_exp_le_variance and Finset.card_le_of_subset_layerRate), the auxiliary polynomial (SubspaceAuxiliary.lean), local bounds (SubspaceValueBound.lean), NumberField.subspace_key_inequality_of_sum_le and the parameters in PenultimateMinimum.lean. The original work was not read."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "SignedPowerCriterionEquidistributionPositiveEntropy"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "SignedPowerCriterionEquidistributionPositiveEntropy/Verify.lean"
+  sanity_file: "SignedPowerCriterionEquidistributionPositiveEntropy/Sanity.lean"
+verification:
+  status: "verified"
+  compared_theorems: 2
+  exact_claims: 6
+  total_claims: 6
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "No compared theorem takes an external hypothesis. The finite prime support implication and the ternary application use the rational case of the unit equation theorem, proved from Subspace-Theorems."
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: independent
+    url: "https://github.com/TauCetiProject/TauCeti/tree/2d55339fe6eab663d6e989e60e37a92d30ad26cc"
+    note: "Tau Ceti proves a number-field version of the unit equation theorem. Here rational_unit_finiteness is proved from that of Subspace-Theorems instead. No Tau Ceti code is included."
+  - id: "https://github.com/rwst/Subspace-Theorems"
+    relationship: adapts
+    note: "Lean 4 library by Ralf Stephan (Apache-2.0). The import closure of NumberField.finite_setOf_sum_mem_eq_one at commit e345643 (141 files) is copied into ArithmeticHeights/ and DiophantineApproximation/; four files are changed to build with Mathlib v4.35.0. The copies include provenance headers and omit the custom positivity extensions in Absolute.lean and Arakelov.lean. UnitEquation.lean proves rational_unit_finiteness from that theorem."
+status:
+  scope: "Both compared statements, with no hypothesis beyond their statements."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lake builds of the proof modules and Lean axiom queries."
+      prompting_notes: "The mathematical statement and written proof were supplied."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+fidelity:
+  divergences: "The strict cycle-cost gap uses finite rotation averaging. The high-budget dimension argument uses Haar measure and the strong law."
+review:
+  status: unchecked
+  reviewers: []
+alignment:
+  namespace: "SignedPowerCriterionEquidistributionPositiveEntropy"
+  theorems:
+    - name: "signedPowerEquivalences"
+      informal: "The signed-power equivalences and the shifted bounds, with no external hypothesis."
+    - name: "signedPowerCriterion"
+      informal: "The main equivalences, diagonal test, shifted bounds, finite prime support implication and ternary specialization, with no external hypothesis."

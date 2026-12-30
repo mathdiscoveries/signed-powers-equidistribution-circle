@@ -1,0 +1,101 @@
+{
+  "title": "Signed powers and equidistribution on the circle",
+  "description": "Lean 4 proofs of the signed-power equivalences and shifted dimension bounds. The finite prime support and powers-of-two applications use the rational case of the unit equation theorem, proved from the Lean library Subspace-Theorems by Ralf Stephan, which is included. No human mathematician has yet refereed the proof.",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25785168",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1007/978-1-4612-1210-2",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-1-4612-3464-7_31",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-540-38645-2",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-642-62035-5",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BFb0072989",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/CBO9781316160749",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4007/annals.2007.165.547",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.crma.2004.04.012",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF02392334",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/CBO9780511542879",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/CBO9780511542879.004",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.13140/RG.2.2.15019.20008",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1006/aima.1995.1052",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF02756822",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF02780327",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "ergodic theory",
+    "Hausdorff dimension",
+    "p-adic integers"
+  ]
+}
